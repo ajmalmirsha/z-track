@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #a855f7;
+            --success: #22c55e;
+            --bg: #0f172a;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text-main: #ffffff;
+            --text-sub: #94a3b8;
+            --border: rgba(255, 255, 255, 0.08);
+            --shadow: rgba(0, 0, 0, 0.3);
+        }
+
+        body.light-mode {
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-sub: #64748b;
+            --border: rgba(0, 0, 0, 0.05);
+            --shadow: rgba(0, 0, 0, 0.05);
+        }
+
+        @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes pulseGlow { 0%, 100% { opacity: 0.5; transform: scale(1); } 50% { opacity: 1; transform: scale(1.2); } }
+        @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+
+        body { 
+            width: 280px; margin: 0; padding: 20px; 
+            font-family: 'Inter', -apple-system, system-ui, sans-serif; 
+            background: var(--bg); color: var(--text-main);
+            transition: background 0.3s ease, color 0.3s ease;
+            animation: slideUp 0.4s ease-out;
+            overflow: hidden;
+        }
+
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+        
+        .logo { 
+            font-size: 13px; font-weight: 800; letter-spacing: 1.5px; color: var(--primary);
+            display: flex; align-items: center; gap: 8px;
+        }
+
+        .header-actions { display: flex; gap: 8px; align-items: center; }
+
+        /* Goal Pill Styles */
+        #goal-pill {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            color: var(--primary);
+            transition: 0.2s;
+        }
+        #goal-pill:hover { background: var(--primary); color: white; }
+        #goal-input {
+            width: 40px; background: var(--card-bg); border: 1px solid var(--primary);
+            border-radius: 4px; color: var(--text-main); padding: 2px 4px; font-size: 11px; outline: none;
+        }
+
+        #theme-toggle {
+            background: var(--card-bg); border: 1px solid var(--border); color: var(--text-main);
+            width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;
+            border-radius: 10px; cursor: pointer; transition: 0.2s; padding: 0;
+        }
+        #theme-toggle:hover { transform: scale(1.05); background: var(--border); }
+
+        .main-timer { text-align: center; margin-bottom: 24px; }
+        .label { font-size: 10px; text-transform: uppercase; color: var(--text-sub); font-weight: 700; letter-spacing: 1.5px; margin-bottom: 8px; display: block; }
+        #time { font-size: 40px; font-weight: 800; letter-spacing: -1.5px; font-variant-numeric: tabular-nums; line-height: 1; }
+
+        .progress-container { background: var(--border); height: 8px; border-radius: 10px; margin-bottom: 24px; overflow: hidden; position: relative; }
+        #progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--secondary)); position: relative; transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1); border-radius: 10px; }
+        #progress-bar::after { content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); animation: shimmer 2s infinite; }
+
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .stat-card { background: var(--card-bg); padding: 14px; border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 4px 12px var(--shadow); transition: transform 0.2s ease; }
+        .stat-card:hover { transform: translateY(-2px); }
+        #remaining, #checkout { font-size: 16px; font-weight: 700; margin-top: 6px; display: block; letter-spacing: -0.5px; }
+        .highlight #checkout { color: var(--primary); }
+        .status-dot { width: 8px; height: 8px; background: var(--success); border-radius: 50%; animation: pulseGlow 2s infinite; }
+        /* Container for alignment */
+#goal-container {
+    display: flex;
+    align-items: center;
+}
+
+/* The Pill - Refined with better typography and hover */
+#goal-pill {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 12px; /* Slightly squarer to match theme-toggle */
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--primary);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+#goal-pill:hover {
+    background: var(--border);
+    border-color: var(--primary);
+    transform: translateY(-1px);
+}
+
+/* Optional: Add a small edit icon hint before the text */
+#goal-pill::before {
+    content: '';
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background-color: var(--primary);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9'/%3E%3Cpath d='M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z'/%3E%3C/svg%3E") no-repeat center;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9'/%3E%3Cpath d='M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z'/%3E%3C/svg%3E") no-repeat center;
+}
+
+/* The Input - Styled to match the app's dark/light aesthetic */
+#goal-input {
+    width: 50px;
+    height: 28px;
+    background: var(--bg);
+    border: 2px solid var(--primary);
+    border-radius: 10px;
+    color: var(--text-main);
+    padding: 0 8px;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: inherit;
+    outline: none;
+    box-shadow: 0 0 10px rgba(99, 102, 241, 0.2);
+    text-align: center;
+}
+
+/* Remove arrows/spinners from the number input */
+#goal-input::-webkit-outer-spin-button,
+#goal-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">
+            <div class="status-dot"></div>
+            Z-Track
+        </div>
+        <div class="header-actions">
+            <div id="goal-container">
+                <div id="goal-pill" title="Click to set goal">8h</div>
+                <input type="number" id="goal-input" step="0.5" min="1" max="24" style="display:none;">
+            </div>
+            <button id="theme-toggle" title="Toggle Theme">
+                <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                <svg id="sun-icon" style="display:none;" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="main-timer">
+        <span class="label">Daily Progress</span>
+        <div id="time">00:00:00</div>
+    </div>
+
+    <div class="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+
+    <div class="grid">
+        <div class="stat-card">
+            <span class="label">Remaining</span>
+            <span id="remaining">00:00:00</span>
+        </div>
+        <div class="stat-card highlight">
+            <span class="label">Checkout</span>
+            <span id="checkout">--:--:--</span>
+        </div>
+    </div>
+    <script src="popup.js"></script>
+</body>
+</html>
